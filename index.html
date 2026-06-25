@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aprendizaje Cantado – by Encardomy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #102A72;
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ===================== VARIABLES ===================== */
+    :root {
+      --azul: #102A72;
+      --cyan: #2DB7C9;
+      --amarillo: #FFC43D;
+      --verde: #8BCF3F;
+      --morado: #8064C9;
+      --blanco: #FFFFFF;
+      --cyan-claro: #E8F8FA;
+      --azul-claro: #EEF2FF;
+      --amarillo-claro: #FFF8E6;
+      --verde-claro: #F0FAE3;
+      --morado-claro: #F3F0FD;
+    }
+
+    /* ===================== NOTAS MUSICALES FLOTANTES ===================== */
+    .music-note {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.15;
+      animation: floatNote linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+    @keyframes floatNote {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0.12; }
+      50%  { opacity: 0.22; }
+      100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(16,42,114,0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(16,42,114,0.3);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--amarillo); }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--amarillo);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 0.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 50px;
+      transition: all 0.25s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-cta {
+      background: var(--amarillo) !important;
+      color: var(--azul) !important;
+      padding: 0.45rem 1.1rem !important;
+    }
+    .nav-cta:hover { background: #ffcf5a !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer;
+      padding: 0.4rem;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .hamburger:hover { background: rgba(255,255,255,0.1); }
+    .hamburger span {
+      width: 26px; height: 3px;
+      background: #fff;
+      border-radius: 4px;
+      transition: all 0.3s;
+      display: block;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,6px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-6px); }
+    .mobile-menu {
+      display: none;
+      background: var(--azul);
+      padding: 1rem 1.5rem 1.5rem;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--amarillo); }
+
+    /* ===================== HERO ===================== */
+    #inicio {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #102A72 0%, #1a3d9e 45%, #2DB7C9 100%);
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 1.5rem 60px;
+    }
+    .hero-bg-circles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      animation: pulseSlow ease-in-out infinite alternate;
+    }
+    @keyframes pulseSlow {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+    .hc1 { width: 500px; height: 500px; top: -100px; right: -100px; animation-duration: 5s; }
+    .hc2 { width: 300px; height: 300px; bottom: -80px; left: -60px; animation-duration: 7s; }
+    .hc3 { width: 200px; height: 200px; top: 40%; left: 30%; animation-duration: 6s; background: rgba(255,196,61,0.05); }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative; z-index: 2;
+    }
+    .hero-text h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--amarillo);
+      position: relative;
+    }
+    .hero-text p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+    .hero-urgency {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      color: rgba(255,255,255,0.9);
+      font-size: 0.88rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      animation: fadeSlideDown 0.8s ease both 0.3s;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--amarillo);
+      color: var(--azul);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 4px 20px rgba(255,196,61,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,196,61,0.5); background: #ffcf5a; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      position: relative;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 28px;
+      padding: 2.5rem;
+      text-align: center;
+      animation: floatCard 4s ease-in-out infinite alternate;
+      max-width: 340px;
+      width: 100%;
+    }
+    @keyframes floatCard {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-14px); }
+    }
+    .hero-emoji-big { font-size: 6rem; margin-bottom: 1rem; display: block; }
+    .hero-card h3 {
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      color: #fff; font-size: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .hero-card p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.6; }
+    .hero-chips {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-top: 1.2rem; justify-content: center;
+    }
+    .chip {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-family: 'Nunito', sans-serif; font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+    }
+    .platform-badges {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      color: rgba(255,255,255,0.9);
+      font-family: 'Nunito', sans-serif; font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .badge svg { width: 16px; height: 16px; }
+
+    /* ===================== WAVES ===================== */
+    .wave-divider { line-height: 0; overflow: hidden; }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ===================== SECCIONES GENERALES ===================== */
+    section { position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-tag {
+      display: inline-block;
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-text {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 620px;
+    }
+
+    /* ===================== PLATAFORMA (OFERTA) ===================== */
+    #plataforma { background: var(--cyan-claro); padding: 90px 0; }
+    .section-tag.cyan { background: #c2f0f5; color: #1a8fa0; }
+    #plataforma .section-title { color: var(--azul); }
+    #plataforma .section-text { color: #2a5070; }
+    .oferta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    .oferta-includes {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.2rem;
+      box-shadow: 0 4px 30px rgba(45,183,201,0.12);
+      border: 2px solid rgba(45,183,201,0.15);
+    }
+    .oferta-includes h3 {
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      color: var(--azul); font-size: 1.15rem;
+      margin-bottom: 1.3rem;
+    }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .check-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.97rem; color: #2a5070; line-height: 1.5;
+    }
+    .check-icon {
+      width: 26px; height: 26px; min-width: 26px;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.8rem; font-weight: 900;
+    }
+    .oferta-details { display: flex; flex-direction: column; gap: 1.2rem; }
+    .detail-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 2px 16px rgba(16,42,114,0.06);
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: transform 0.2s;
+    }
+    .detail-card:hover { transform: translateX(4px); }
+    .detail-icon {
+      font-size: 1.6rem;
+      min-width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .detail-card h4 { font-family:'Nunito',sans-serif; font-weight:800; color:var(--azul); font-size:0.95rem; margin-bottom:0.2rem; }
+    .detail-card p { font-size:0.85rem; color:#4a6080; line-height:1.5; }
+
+    /* ===================== BENEFICIOS ===================== */
+    #beneficios { background: var(--azul); padding: 90px 0; }
+    .beneficios-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-tag.white { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.9); }
+    #beneficios .section-title { color: #fff; }
+    #beneficios .section-text { color: rgba(255,255,255,0.8); margin: 0 auto; }
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.8rem;
+    }
+    .beneficio-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 2.2rem 1.8rem;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .beneficio-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .beneficio-card.b1::before { background: var(--amarillo); }
+    .beneficio-card.b2::before { background: var(--cyan); }
+    .beneficio-card.b3::before { background: var(--verde); }
+    .beneficio-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.11); }
+    .beneficio-icon { font-size: 2.8rem; margin-bottom: 1.2rem; display: block; }
+    .beneficio-card h3 {
+      font-family:'Nunito',sans-serif; font-weight:800;
+      color:#fff; font-size:1.15rem; margin-bottom:0.8rem;
+    }
+    .beneficio-card p { color: rgba(255,255,255,0.75); font-size:0.93rem; line-height:1.7; }
+
+    /* ===================== CARACTERÍSTICAS ===================== */
+    #caracteristicas { background: var(--amarillo-claro); padding: 90px 0; }
+    .section-tag.amarillo { background: #ffe8a0; color: #8a6000; }
+    #caracteristicas .section-title { color: var(--azul); }
+    .caract-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.8rem;
+      margin-top: 3rem;
+    }
+    .caract-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 4px 24px rgba(255,196,61,0.12);
+      border: 2px solid transparent;
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .caract-card:hover {
+      border-color: var(--amarillo);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(255,196,61,0.2);
+    }
+    .caract-num {
+      width: 52px; height: 52px;
+      background: var(--amarillo);
+      border-radius: 16px;
+      display: flex; align-items:center; justify-content:center;
+      font-family:'Nunito',sans-serif; font-weight:900;
+      font-size:1.4rem; color:var(--azul);
+      margin: 0 auto 1.2rem;
+    }
+    .caract-card h3 { font-family:'Nunito',sans-serif; font-weight:800; color:var(--azul); font-size:1.05rem; margin-bottom:0.7rem; }
+    .caract-card p { color:#4a6080; font-size:0.9rem; line-height:1.7; }
+
+    /* ===================== HISTORIA ===================== */
+    #historia { background: var(--morado-claro); padding: 90px 0; }
+    .section-tag.morado { background: #ddd5f8; color: #5040a0; }
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      margin-top: 3rem;
+      align-items: center;
+    }
+    #historia .section-title { color: var(--azul); }
+    #historia .section-text { color: #2a2050; margin-bottom: 2rem; }
+    .autoridad-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .autoridad-item {
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      background: #fff;
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 2px 12px rgba(128,100,201,0.08);
+    }
+    .autoridad-dot {
+      width: 10px; height: 10px; min-width: 10px;
+      background: var(--morado);
+      border-radius: 50%;
+      margin-top: 5px;
+    }
+    .autoridad-item p { font-size:0.9rem; color:#3a3060; line-height:1.5; }
+    .historia-visual {
+      display: flex; flex-direction: column; gap: 1.2rem;
+      justify-content: center; align-items: center;
+    }
+    .historia-emoji-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 4px 30px rgba(128,100,201,0.12);
+      width: 100%;
+      max-width: 320px;
+      animation: floatCard 5s ease-in-out infinite alternate;
+    }
+    .historia-emoji-card .big-emoji { font-size: 5rem; display: block; margin-bottom: 0.8rem; }
+    .historia-emoji-card h3 { font-family:'Nunito',sans-serif; font-weight:800; color:var(--azul); font-size:1.1rem; margin-bottom:0.3rem; }
+    .historia-emoji-card p { color:#5a6080; font-size:0.88rem; }
+
+    /* ===================== PARA QUIÉN ===================== */
+    #para-quien { background: var(--verde-claro); padding: 90px 0; }
+    .section-tag.verde { background: #d4f0b0; color: #4a8000; }
+    #para-quien .section-title { color: var(--azul); text-align:center; }
+    .paraquien-header { text-align:center; margin-bottom:3rem; }
+    .paraquien-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .paraquien-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 2.2rem;
+      box-shadow: 0 4px 24px rgba(139,207,63,0.12);
+      border-left: 5px solid var(--verde);
+      transition: transform 0.2s;
+    }
+    .paraquien-card:hover { transform: translateY(-4px); }
+    .paraquien-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .paraquien-card h3 { font-family:'Nunito',sans-serif; font-weight:800; color:var(--azul); font-size:1.05rem; margin-bottom:0.6rem; }
+    .paraquien-card p { color:#3a5030; font-size:0.93rem; line-height:1.7; }
+
+    /* ===================== CÓMO FUNCIONA ===================== */
+    #como-funciona { background: var(--cyan-claro); padding: 90px 0; }
+    .section-tag.cyan2 { background: #c2f0f5; color: #1a8fa0; }
+    #como-funciona .section-title { color: var(--azul); text-align:center; }
+    .funciona-header { text-align:center; margin-bottom:3.5rem; }
+    .pasos-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1.5rem;
+      position: relative;
+    }
+    .pasos-grid::before {
+      content: '';
+      position: absolute;
+      top: 40px; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--azul));
+      z-index: 0;
+    }
+    .paso-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(45,183,201,0.1);
+      position: relative; z-index: 1;
+      transition: transform 0.3s;
+    }
+    .paso-card:hover { transform: translateY(-6px); }
+    .paso-num {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--cyan), var(--azul));
+      border-radius: 50%;
+      display: flex; align-items:center; justify-content:center;
+      font-family:'Nunito',sans-serif; font-weight:900;
+      font-size:1.3rem; color:#fff;
+      margin: 0 auto 1rem;
+      box-shadow: 0 4px 16px rgba(45,183,201,0.3);
+    }
+    .paso-icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+    .paso-card h3 { font-family:'Nunito',sans-serif; font-weight:800; color:var(--azul); font-size:0.97rem; margin-bottom:0.5rem; }
+    .paso-card p { color:#4a6080; font-size:0.85rem; line-height:1.6; }
+
+    /* ===================== OBJECIONES / FAQ ===================== */
+    #faq { background: #fff; padding: 90px 0; }
+    .section-tag.azul2 { background: #dce6ff; color: #102A72; }
+    #faq .section-title { color: var(--azul); text-align:center; }
+    .faq-header { text-align:center; margin-bottom:3rem; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .faq-item {
+      border: 2px solid #eef2ff;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: var(--cyan); }
+    .faq-q {
+      width: 100%;
+      display: flex; align-items:center; justify-content:space-between;
+      background: none; border: none; cursor: pointer;
+      padding: 1.2rem 1.4rem;
+      font-family:'Nunito',sans-serif; font-weight:800;
+      font-size:0.97rem; color:var(--azul);
+      text-align: left; gap: 0.8rem;
+    }
+    .faq-arrow {
+      min-width: 28px; height: 28px;
+      background: var(--cyan-claro);
+      border-radius: 50%;
+      display: flex; align-items:center; justify-content:center;
+      font-size: 0.8rem; color: var(--cyan);
+      transition: transform 0.3s;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); background: var(--cyan); color: #fff; }
+    .faq-a {
+      display: none;
+      padding: 0 1.4rem 1.2rem;
+      font-size: 0.92rem; color: #4a6080; line-height: 1.7;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ===================== PLATAFORMAS ===================== */
+    #plataformas { background: var(--azul); padding: 80px 0; }
+    .plataformas-inner { text-align: center; }
+    .section-tag.white2 { background: rgba(255,255,255,0.12); color:rgba(255,255,255,0.9); }
+    #plataformas .section-title { color:#fff; margin-bottom:0.8rem; }
+    #plataformas .section-text { color:rgba(255,255,255,0.75); margin:0 auto 3rem; }
+    .plataformas-grid {
+      display: flex; flex-wrap: wrap; justify-content:center; gap:1.2rem;
+    }
+    .plat-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      min-width: 160px;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .plat-card:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-4px);
+    }
+    .plat-icon { font-size: 2.5rem; margin-bottom: 0.7rem; display: block; }
+    .plat-name { font-family:'Nunito',sans-serif; font-weight:800; color:#fff; font-size:1rem; margin-bottom:0.2rem; }
+    .plat-sub { color:rgba(255,255,255,0.6); font-size:0.8rem; }
+    .plat-card.main { border-color: var(--amarillo); }
+    .plat-card.main .plat-name { color: var(--amarillo); }
+    .plat-soon {
+      background: rgba(255,196,61,0.15);
+      border: 1px solid rgba(255,196,61,0.3);
+    }
+    .plat-soon-tag {
+      display:inline-block;
+      background:var(--amarillo); color:var(--azul);
+      font-family:'Nunito',sans-serif; font-weight:800;
+      font-size:0.68rem; padding:0.15rem 0.5rem;
+      border-radius:50px; margin-top:0.3rem;
+    }
+
+    /* ===================== CTA FINAL ===================== */
+    #cta { background: linear-gradient(135deg, #FFC43D 0%, #ffaa00 100%); padding: 90px 0; }
+    .cta-inner { text-align:center; max-width:700px; margin:0 auto; }
+    #cta .section-title { color: var(--azul); }
+    #cta p { color: rgba(16,42,114,0.8); font-size:1.1rem; margin:1rem 0 2.5rem; line-height:1.7; }
+    .cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-dark {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background: var(--azul); color:#fff;
+      font-family:'Nunito',sans-serif; font-weight:800;
+      font-size:1rem; padding:1rem 2.2rem;
+      border-radius:50px; text-decoration:none; border:none; cursor:pointer;
+      transition:all 0.2s;
+      box-shadow: 0 4px 20px rgba(16,42,114,0.3);
+    }
+    .btn-dark:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(16,42,114,0.4); }
+    .btn-wa {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:#25D366; color:#fff;
+      font-family:'Nunito',sans-serif; font-weight:800;
+      font-size:1rem; padding:1rem 2.2rem;
+      border-radius:50px; text-decoration:none; border:none; cursor:pointer;
+      transition:all 0.2s;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    }
+    .btn-wa:hover { transform:translateY(-2px); background:#1fb857; }
+
+    /* ===================== FOOTER ===================== */
+    footer { background: #0a1d52; padding: 50px 0 30px; }
+    .footer-inner {
+      max-width:1200px; margin:0 auto; padding:0 1.5rem;
+      display:grid; grid-template-columns:2fr 1fr 1fr;
+      gap:3rem; margin-bottom:2.5rem;
+    }
+    .footer-brand h3 { font-family:'Nunito',sans-serif; font-weight:900; color:#fff; font-size:1.2rem; margin-bottom:0.5rem; }
+    .footer-brand h3 span { color:var(--amarillo); }
+    .footer-brand p { color:rgba(255,255,255,0.6); font-size:0.88rem; line-height:1.7; max-width:300px; }
+    .footer-col h4 { font-family:'Nunito',sans-serif; font-weight:800; color:rgba(255,255,255,0.85); font-size:0.9rem; margin-bottom:1rem; }
+    .footer-col a { display:block; color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.86rem; margin-bottom:0.5rem; transition:color 0.2s; }
+    .footer-col a:hover { color:var(--amarillo); }
+    .footer-bottom {
+      max-width:1200px; margin:0 auto; padding:1.5rem 1.5rem 0;
+      border-top:1px solid rgba(255,255,255,0.08);
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:1rem;
+    }
+    .footer-bottom p { color:rgba(255,255,255,0.4); font-size:0.82rem; }
+
+    /* ===================== WHATSAPP FLOTANTE ===================== */
+    .wa-float {
+      position:fixed; bottom:1.8rem; right:1.8rem; z-index:999;
+    }
+    .wa-float a {
+      display:flex; align-items:center; justify-content:center;
+      width:60px; height:60px;
+      background:#25D366;
+      border-radius:50%;
+      box-shadow:0 4px 20px rgba(37,211,102,0.4);
+      text-decoration:none;
+      transition:all 0.2s;
+      font-size:1.8rem;
+      animation: waPulse 2.5s ease-in-out infinite;
+    }
+    .wa-float a:hover { transform:scale(1.12); box-shadow:0 8px 30px rgba(37,211,102,0.55); }
+    @keyframes waPulse {
+      0%,100% { box-shadow:0 4px 20px rgba(37,211,102,0.4); }
+      50%      { box-shadow:0 4px 35px rgba(37,211,102,0.65); }
+    }
+    .wa-tooltip {
+      position:absolute; right:72px; top:50%; transform:translateY(-50%);
+      background:#fff; color:var(--azul);
+      font-family:'Nunito',sans-serif; font-weight:800; font-size:0.8rem;
+      padding:0.45rem 0.9rem; border-radius:50px;
+      white-space:nowrap;
+      box-shadow:0 4px 16px rgba(0,0,0,0.12);
+      opacity:0; pointer-events:none;
+      transition:opacity 0.25s;
+    }
+    .wa-float:hover .wa-tooltip { opacity:1; }
+
+    /* ===================== MODAL WA ===================== */
+    .wa-modal-overlay {
+      display:none; position:fixed; inset:0; z-index:2000;
+      background:rgba(10,29,82,0.7); backdrop-filter:blur(6px);
+      align-items:center; justify-content:center;
+    }
+    .wa-modal-overlay.show { display:flex; }
+    .wa-modal {
+      background:#fff; border-radius:28px; padding:2.5rem;
+      max-width:480px; width:90%; text-align:center;
+      animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+      position:relative;
+    }
+    @keyframes modalIn { from { transform:scale(0.7); opacity:0; } to { transform:scale(1); opacity:1; } }
+    .wa-modal-close {
+      position:absolute; top:1rem; right:1.2rem;
+      font-size:1.4rem; cursor:pointer; color:#aaa;
+      background:none; border:none; line-height:1;
+      transition:color 0.2s;
+    }
+    .wa-modal-close:hover { color:var(--azul); }
+    .wa-modal h3 { font-family:'Nunito',sans-serif; font-weight:900; color:var(--azul); font-size:1.3rem; margin-bottom:0.5rem; }
+    .wa-modal p { color:#4a6080; font-size:0.95rem; margin-bottom:1.8rem; line-height:1.6; }
+    .wa-modal a {
+      display:inline-flex; align-items:center; gap:0.6rem;
+      background:#25D366; color:#fff;
+      font-family:'Nunito',sans-serif; font-weight:800;
+      font-size:1.05rem; padding:1rem 2.2rem;
+      border-radius:50px; text-decoration:none;
+      transition:all 0.2s;
+    }
+    .wa-modal a:hover { background:#1fb857; transform:translateY(-2px); }
+
+    /* ===================== ANIMACIONES DE ENTRADA ===================== */
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-left { opacity:0; transform:translateX(-30px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-left.visible { opacity:1; transform:translateX(0); }
+    .reveal-right { opacity:0; transform:translateX(30px); transition:opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-right.visible { opacity:1; transform:translateX(0); }
+    .delay-1 { transition-delay:0.1s; }
+    .delay-2 { transition-delay:0.2s; }
+    .delay-3 { transition-delay:0.3s; }
+    .delay-4 { transition-delay:0.4s; }
+
+    @keyframes fadeSlideDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ===================== SCROLL BAR ===================== */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#f0f4ff; }
+    ::-webkit-scrollbar-thumb { background:var(--cyan); border-radius:8px; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media(max-width:960px){
+      .oferta-grid, .historia-grid { grid-template-columns:1fr; }
+      .beneficios-grid, .caract-grid { grid-template-columns:1fr 1fr; }
+      .pasos-grid { grid-template-columns:1fr 1fr; }
+      .pasos-grid::before { display:none; }
+      .paraquien-grid { grid-template-columns:1fr; }
+      .faq-grid { grid-template-columns:1fr; }
+      .hero-inner { grid-template-columns:1fr; }
+      .hero-visual { display:none; }
+      .footer-inner { grid-template-columns:1fr; }
+    }
+    @media(max-width:640px){
+      .beneficios-grid, .caract-grid, .pasos-grid { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .hero-btns { flex-direction:column; }
+      .platform-badges { gap:0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NOTAS MUSICALES ==================== -->
+<div id="music-notes-container" aria-hidden="true"></div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#inicio" class="nav-logo">
+      <div class="nav-logo-icon">🎵</div>
+      Aprendizaje <span>Cantado</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#plataforma">Plataforma</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#caracteristicas">Características</a></li>
+      <li><a href="#historia">Nosotros</a></li>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#plataformas">Dónde encontrarnos</a></li>
+      <li><a href="#cta" class="nav-cta">Empezar ahora</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#inicio" onclick="closeMenu()">Inicio</a>
+    <a href="#plataforma" onclick="closeMenu()">Plataforma</a>
+    <a href="#beneficios" onclick="closeMenu()">Beneficios</a>
+    <a href="#caracteristicas" onclick="closeMenu()">Características</a>
+    <a href="#historia" onclick="closeMenu()">Nosotros</a>
+    <a href="#como-funciona" onclick="closeMenu()">Cómo funciona</a>
+    <a href="#faq" onclick="closeMenu()">FAQ</a>
+    <a href="#plataformas" onclick="closeMenu()">Dónde encontrarnos</a>
+    <a href="#cta" onclick="closeMenu()">Empezar ahora</a>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section id="inicio">
+  <div class="hero-bg-circles">
+    <div class="hero-circle hc1"></div>
+    <div class="hero-circle hc2"></div>
+    <div class="hero-circle hc3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-urgency">⚡ Accede hoy y comienza una nueva forma de aprender</div>
+      <h1>Canciones que acompañan cada <em>etapa de aprendizaje</em></h1>
+      <p>Descubre contenido musical creado para niños y jóvenes que convierte cada canción en una oportunidad para aprender, explorar y reforzar conocimientos desde casa.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="openWaModal(event,'Hola! Vengo desde la página web de Aprendizaje Cantado y me gustaría comenzar a aprender. ¿Cómo puedo acceder al contenido?')">🎵 Empezar aprendizaje</a>
+        <a href="#como-funciona" class="btn-secondary">▶ Ver cómo funciona</a>
+      </div>
+      <div class="platform-badges">
+        <span class="badge">▶️ YouTube</span>
+        <span class="badge">🎧 Spotify</span>
+        <span class="badge">📱 Instagram</span>
+        <span class="badge">🎵 TikTok</span>
+        <span class="badge">👥 Facebook</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <span class="hero-emoji-big">🎶</span>
+        <h3>Aprendizaje Cantado</h3>
+        <p>by Encardomy</p>
+        <div class="hero-chips">
+          <span class="chip">📚 Letras</span>
+          <span class="chip">🔢 Números</span>
+          <span class="chip">🔬 Ciencias</span>
+          <span class="chip">🌍 Idiomas</span>
+          <span class="chip">🎨 Creatividad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#102A72;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#E8F8FA"/>
+  </svg>
+</div>
+
+<!-- ==================== PLATAFORMA ==================== -->
+<section id="plataforma">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag cyan">🎓 Qué encontrarás</span>
+      <h2 class="section-title">La música como camino educativo</h2>
+      <p class="section-text">Mientras otros contenidos digitales compiten por atención, esta plataforma transforma canciones en momentos de aprendizaje. Cada pieza está creada para acompañar etapas de crecimiento y convertir conceptos difíciles en experiencias más cercanas.</p>
+    </div>
+    <div class="oferta-grid">
+      <div class="oferta-includes reveal reveal-left delay-1">
+        <h3>✅ Lo que incluye</h3>
+        <ul class="check-list">
+          <li><div class="check-icon">✓</div><span>Canciones educativas por etapas de aprendizaje</span></li>
+          <li><div class="check-icon">✓</div><span>Videos con temas como letras, números, ciencias, matemáticas, idiomas y más</span></li>
+          <li><div class="check-icon">✓</div><span>Contenido diseñado para acompañar diferentes edades</span></li>
+          <li><div class="check-icon">✓</div><span>Nuevos recursos publicados dentro del canal</span></li>
+          <li><div class="check-icon">✓</div><span>Acceso desde cualquier dispositivo con internet</span></li>
+        </ul>
+      </div>
+      <div class="oferta-details reveal reveal-right delay-2">
+        <div class="detail-card">
+          <div class="detail-icon">🆓</div>
+          <div>
+            <h4>Acceso completamente gratuito</h4>
+            <p>El contenido es 100% gratuito. Solo necesitas suscribirte al canal para recibir lo nuevo.</p>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🎵</div>
+          <div>
+            <h4>La música es el medio</h4>
+            <p>El objetivo siempre es apoyar el aprendizaje. Cada canción tiene un propósito educativo claro.</p>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🏫</div>
+          <div>
+            <h4>Complemento educativo</h4>
+            <p>Funciona junto a la escuela, no en lugar de ella. Refuerza lo aprendido en clase.</p>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">📅</div>
+          <div>
+            <h4>Contenido por etapas</h4>
+            <p>Los temas se organizan para acompañar el crecimiento de niños y jóvenes en cada etapa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#E8F8FA;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="#102A72"/>
+  </svg>
+</div>
+
+<!-- ==================== BENEFICIOS ==================== -->
+<section id="beneficios">
+  <div class="container">
+    <div class="beneficios-header reveal">
+      <span class="section-tag white">✨ Por qué funciona</span>
+      <h2 class="section-title">Aprende diferente, recuerda mejor</h2>
+      <p class="section-text">La música activa zonas del cerebro que el texto solo no puede alcanzar.</p>
+    </div>
+    <div class="beneficios-grid">
+      <div class="beneficio-card b1 reveal delay-1">
+        <span class="beneficio-icon">🧠</span>
+        <h3>Aprendizaje más fácil de recordar</h3>
+        <p>Las canciones convierten conceptos educativos en experiencias más cercanas, ayudando a que niños y jóvenes relacionen sonidos, palabras e ideas mientras avanzan en su proceso de aprendizaje.</p>
+      </div>
+      <div class="beneficio-card b2 reveal delay-2">
+        <span class="beneficio-icon">📖</span>
+        <h3>Contenido adaptado por etapas</h3>
+        <p>Las familias encuentran recursos organizados según la edad y necesidades de aprendizaje, permitiendo explorar temas adecuados desde los primeros años hasta etapas escolares más avanzadas.</p>
+      </div>
+      <div class="beneficio-card b3 reveal delay-3">
+        <span class="beneficio-icon">⏱️</span>
+        <h3>Tiempo digital con propósito</h3>
+        <p>Transforma momentos frente a una pantalla en oportunidades educativas mediante videos musicales que acompañan la curiosidad, refuerzan conocimientos y crean hábitos de aprendizaje positivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#102A72;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#FFF8E6"/>
+  </svg>
+</div>
+
+<!-- ==================== CARACTERÍSTICAS ==================== -->
+<section id="caracteristicas">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag amarillo">🌟 Cómo está construido</span>
+      <h2 class="section-title">Tres pilares que hacen la diferencia</h2>
+      <p class="section-text">No es solo música. Es un sistema diseñado para que el aprendizaje ocurra de forma natural.</p>
+    </div>
+    <div class="caract-grid">
+      <div class="caract-card reveal delay-1">
+        <div class="caract-num">1</div>
+        <h3>Contenido musical educativo estructurado</h3>
+        <p>La plataforma organiza canciones y videos según temas de aprendizaje como letras, números, ciencias, matemáticas, idiomas y habilidades básicas, creando una biblioteca digital dividida por áreas educativas.</p>
+      </div>
+      <div class="caract-card reveal delay-2">
+        <div class="caract-num">2</div>
+        <h3>Contenido dividido por edades</h3>
+        <p>Los recursos se desarrollan considerando diferentes etapas de crecimiento, desde primera infancia hasta adolescencia, con temas ajustados a los conocimientos y necesidades de cada grupo.</p>
+      </div>
+      <div class="caract-card reveal delay-3">
+        <div class="caract-num">3</div>
+        <h3>Acceso digital gratuito permanente</h3>
+        <p>El contenido está disponible mediante plataformas digitales como YouTube, permitiendo que las familias puedan acceder desde distintos dispositivos con conexión a internet sin procesos complejos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#FFF8E6;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="#F3F0FD"/>
+  </svg>
+</div>
+
+<!-- ==================== HISTORIA / NOSOTROS ==================== -->
+<section id="historia">
+  <div class="container">
+    <div class="historia-grid">
+      <div>
+        <div class="reveal">
+          <span class="section-tag morado">💜 Nuestra historia</span>
+          <h2 class="section-title">Una idea nacida aprendiendo</h2>
+          <p class="section-text">Aprendizaje cantado nació desde una experiencia personal: descubrir que muchas ideas podían entenderse mejor cuando se convertían en canciones. Después de años explorando este método, decidimos compartirlo con familias y estudiantes para hacer del aprendizaje algo más cercano.</p>
+        </div>
+        <div class="autoridad-list reveal delay-1">
+          <div class="autoridad-item">
+            <div class="autoridad-dot"></div>
+            <p>Proyecto creado desde una experiencia real de aprendizaje personal.</p>
+          </div>
+          <div class="autoridad-item">
+            <div class="autoridad-dot"></div>
+            <p>Método basado en transformar conceptos educativos mediante canciones.</p>
+          </div>
+          <div class="autoridad-item">
+            <div class="autoridad-dot"></div>
+            <p>Contenido revisado con apoyo y perspectiva de profesores.</p>
+          </div>
+          <div class="autoridad-item">
+            <div class="autoridad-dot"></div>
+            <p>Desarrollo enfocado en aprendizaje por etapas y edades.</p>
+          </div>
+          <div class="autoridad-item">
+            <div class="autoridad-dot"></div>
+            <p>Canal educativo creado para compartir recursos accesibles con todas las familias.</p>
+          </div>
+        </div>
+      </div>
+      <div class="historia-visual reveal reveal-right">
+        <div class="historia-emoji-card">
+          <span class="big-emoji">🎓</span>
+          <h3>Aprendizaje Cantado</h3>
+          <p>by Encardomy</p>
+        </div>
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap;justify-content:center;">
+          <div style="background:#fff;border-radius:14px;padding:1rem 1.4rem;text-align:center;box-shadow:0 2px 14px rgba(128,100,201,0.1);">
+            <div style="font-size:1.6rem;">🎵</div>
+            <div style="font-family:'Nunito',sans-serif;font-weight:800;color:#102A72;font-size:0.88rem;margin-top:0.3rem;">Música</div>
+          </div>
+          <div style="background:#fff;border-radius:14px;padding:1rem 1.4rem;text-align:center;box-shadow:0 2px 14px rgba(128,100,201,0.1);">
+            <div style="font-size:1.6rem;">📚</div>
+            <div style="font-family:'Nunito',sans-serif;font-weight:800;color:#102A72;font-size:0.88rem;margin-top:0.3rem;">Educación</div>
+          </div>
+          <div style="background:#fff;border-radius:14px;padding:1rem 1.4rem;text-align:center;box-shadow:0 2px 14px rgba(128,100,201,0.1);">
+            <div style="font-size:1.6rem;">💡</div>
+            <div style="font-family:'Nunito',sans-serif;font-weight:800;color:#102A72;font-size:0.88rem;margin-top:0.3rem;">Creatividad</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#F3F0FD;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#F0FAE3"/>
+  </svg>
+</div>
+
+<!-- ==================== PARA QUIÉN ==================== -->
+<section id="para-quien">
+  <div class="container">
+    <div class="paraquien-header reveal">
+      <span class="section-tag verde">👨‍👩‍👧 Para quiénes</span>
+      <h2 class="section-title">Para quienes quieren aprender diferente</h2>
+    </div>
+    <div class="paraquien-grid">
+      <div class="paraquien-card reveal delay-1">
+        <span class="paraquien-icon">👨‍👩‍👧‍👦</span>
+        <h3>Familias con hijos en etapa escolar</h3>
+        <p>Ideal para familias que buscan aprovechar mejor el tiempo digital de sus hijos con contenido educativo, creativo y pensado para acompañar sus etapas de aprendizaje.</p>
+      </div>
+      <div class="paraquien-card reveal delay-2">
+        <span class="paraquien-icon">🎒</span>
+        <h3>Estudiantes que aprenden distinto</h3>
+        <p>Diseñado para estudiantes y padres que quieren encontrar una forma más cercana de estudiar, usando canciones y recursos digitales como apoyo dentro de su rutina diaria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#F0FAE3;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="#E8F8FA"/>
+  </svg>
+</div>
+
+<!-- ==================== CÓMO FUNCIONA ==================== -->
+<section id="como-funciona">
+  <div class="container">
+    <div class="funciona-header reveal">
+      <span class="section-tag cyan2">🚀 El proceso</span>
+      <h2 class="section-title">Acceso simple al contenido</h2>
+      <p class="section-text" style="margin:0 auto;">El acceso está pensado para que las familias puedan comenzar fácilmente. Solo necesitas entrar a la plataforma, elegir el contenido adecuado y seguir el canal para recibir nuevos recursos educativos musicales conforme se publiquen.</p>
+    </div>
+    <div class="pasos-grid">
+      <div class="paso-card reveal delay-1">
+        <div class="paso-num">1</div>
+        <span class="paso-icon">▶️</span>
+        <h3>Visita nuestro canal</h3>
+        <p>Encuentra el contenido disponible de Aprendizaje cantado - by Encardomy en YouTube o Spotify.</p>
+      </div>
+      <div class="paso-card reveal delay-2">
+        <div class="paso-num">2</div>
+        <span class="paso-icon">🔍</span>
+        <h3>Explora los temas disponibles</h3>
+        <p>Selecciona canciones y videos según la etapa o tema educativo que quieras trabajar.</p>
+      </div>
+      <div class="paso-card reveal delay-3">
+        <div class="paso-num">3</div>
+        <span class="paso-icon">🔔</span>
+        <h3>Suscríbete al canal</h3>
+        <p>Activa la suscripción para recibir notificaciones de las nuevas publicaciones educativas.</p>
+      </div>
+      <div class="paso-card reveal delay-4">
+        <div class="paso-num">4</div>
+        <span class="paso-icon">📱</span>
+        <h3>Accede desde cualquier dispositivo</h3>
+        <p>Disfruta los recursos cuando los necesites, desde cualquier dispositivo con internet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#E8F8FA;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#ffffff"/>
+  </svg>
+</div>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <span class="section-tag azul2">❓ Preguntas frecuentes</span>
+      <h2 class="section-title">Todo lo que necesitas saber</h2>
+    </div>
+    <div class="faq-grid">
+
+      <div class="faq-item reveal delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿El contenido tiene algún costo?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">El acceso al contenido educativo de Aprendizaje cantado - by Encardomy es gratuito. Las familias pueden explorar los recursos disponibles y utilizar las canciones como apoyo dentro de sus rutinas de aprendizaje sin realizar una compra.</div>
+      </div>
+
+      <div class="faq-item reveal delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Dónde puedo encontrar los contenidos?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">Los contenidos se publican principalmente en plataformas digitales donde las familias pueden acceder a videos educativos musicales. Solo necesitas una conexión a internet y un dispositivo como teléfono, tableta o computadora.</div>
+      </div>
+
+      <div class="faq-item reveal delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Para qué edades está creado el contenido?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">La plataforma está pensada para acompañar diferentes etapas de aprendizaje, desde primeros años hasta edades escolares y adolescentes, con temas adaptados según el nivel de desarrollo y necesidades educativas.</div>
+      </div>
+
+      <div class="faq-item reveal delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Las canciones solo son para entretener?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">No. Cada canción se crea tomando como base un tema educativo específico. La música funciona como una herramienta para presentar conceptos, reforzar ideas y hacer más accesible el aprendizaje.</div>
+      </div>
+
+      <div class="faq-item reveal delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Puede reemplazar la escuela?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">No. El contenido está diseñado como complemento educativo para acompañar el aprendizaje. Puede utilizarse junto con la educación tradicional, ayudando a reforzar temas vistos en otros espacios.</div>
+      </div>
+
+      <div class="faq-item reveal delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Necesito instalar alguna aplicación?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">No necesariamente. Los recursos pueden consultarse desde plataformas digitales disponibles, por lo que normalmente basta con ingresar desde un navegador o aplicación compatible con el dispositivo utilizado.</div>
+      </div>
+
+      <div class="faq-item reveal delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Qué temas puedo encontrar?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">La plataforma incluye temas como letras, números, colores, emociones, ciencias, matemáticas, lectura, idiomas y otros conceptos educativos organizados según diferentes etapas de aprendizaje.</div>
+      </div>
+
+      <div class="faq-item reveal delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Cada cuánto se publica contenido nuevo?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">La publicación depende del desarrollo de nuevos materiales educativos. La suscripción al canal permite recibir las nuevas publicaciones conforme estén disponibles dentro de la plataforma.</div>
+      </div>
+
+      <div class="faq-item reveal delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Quién crea el contenido?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">El proyecto nace de una experiencia personal con el aprendizaje mediante canciones y se desarrolla con una visión educativa. También cuenta con apoyo y perspectiva de profesores para orientar el contenido.</div>
+      </div>
+
+      <div class="faq-item reveal delay-2">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Mi hijo puede aprender solo con las canciones?
+          <div class="faq-arrow">▼</div>
+        </button>
+        <div class="faq-a">Las canciones pueden ser una herramienta de apoyo dentro del aprendizaje. La mejor experiencia ocurre cuando se integran con acompañamiento familiar, curiosidad y práctica constante según cada persona.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#fff;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="#102A72"/>
+  </svg>
+</div>
+
+<!-- ==================== PLATAFORMAS ==================== -->
+<section id="plataformas">
+  <div class="container">
+    <div class="plataformas-inner reveal">
+      <span class="section-tag white2">📡 Encuéntranos en</span>
+      <h2 class="section-title">Disponible en tus plataformas favoritas</h2>
+      <p class="section-text">Principalmente en YouTube y Spotify. También encontrarás clips y contenido adicional en Instagram, TikTok y Facebook.</p>
+      <div class="plataformas-grid">
+        <a href="#" onclick="openWaModal(event,'Hola! Vengo desde la página de Aprendizaje Cantado. Me gustaría acceder al canal de YouTube. ¿Puedes compartirme el enlace?')" class="plat-card main">
+          <span class="plat-icon">▶️</span>
+          <div class="plat-name">YouTube</div>
+          <div class="plat-sub">Canal principal</div>
+        </a>
+        <a href="#" onclick="openWaModal(event,'Hola! Vengo desde la página de Aprendizaje Cantado. Me gustaría escuchar el contenido en Spotify. ¿Puedes compartirme el enlace?')" class="plat-card main">
+          <span class="plat-icon">🎧</span>
+          <div class="plat-name">Spotify</div>
+          <div class="plat-sub">Podcast y audio</div>
+        </a>
+        <div class="plat-card plat-soon">
+          <span class="plat-icon">📸</span>
+          <div class="plat-name">Instagram</div>
+          <div class="plat-sub">Clips educativos</div>
+          <div><span class="plat-soon-tag">Próximamente</span></div>
+        </div>
+        <div class="plat-card plat-soon">
+          <span class="plat-icon">🎵</span>
+          <div class="plat-name">TikTok</div>
+          <div class="plat-sub">Clips cortos</div>
+          <div><span class="plat-soon-tag">Próximamente</span></div>
+        </div>
+        <div class="plat-card plat-soon">
+          <span class="plat-icon">👥</span>
+          <div class="plat-name">Facebook</div>
+          <div class="plat-sub">Comunidad y clips</div>
+          <div><span class="plat-soon-tag">Próximamente</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:#102A72;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="#FFC43D"/>
+  </svg>
+</div>
+
+<!-- ==================== CTA FINAL ==================== -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <span style="font-size:3.5rem;display:block;margin-bottom:1rem;">🎶</span>
+      <h2 class="section-title">¿Listo para empezar a aprender cantando?</h2>
+      <p>Accede hoy al canal y descubre cómo cada canción puede convertirse en el mejor maestro de tus hijos. Es gratis, fácil y está esperándote.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn-dark" onclick="openWaModal(event,'Hola! Vengo desde la página web de Aprendizaje Cantado y quiero empezar a aprender. ¿Cómo puedo acceder al contenido?')">🎵 Empezar aprendizaje</a>
+        <a href="#" class="btn-wa" onclick="openWaModal(event,'Hola! Vengo desde la página web de Aprendizaje Cantado. Necesito ayuda con soporte. ¿Pueden ayudarme?')">💬 Hablar con soporte</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Aprendizaje <span>Cantado</span></h3>
+      <p>by Encardomy · Educación musical digital para niños y jóvenes. La música es el medio. El aprendizaje es el objetivo.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <a href="#inicio">Inicio</a>
+      <a href="#plataforma">Plataforma</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#historia">Nosotros</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Plataformas</h4>
+      <a href="#" onclick="openWaModal(event,'Hola! Vengo desde la página de Aprendizaje Cantado. Me gustaría acceder al canal de YouTube.')">YouTube</a>
+      <a href="#" onclick="openWaModal(event,'Hola! Vengo desde la página de Aprendizaje Cantado. Me gustaría escuchar en Spotify.')">Spotify</a>
+      <a href="#" onclick="openWaModal(event,'Hola! Vengo desde la página de Aprendizaje Cantado. Necesito soporte. ¿Pueden ayudarme?')">Soporte WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Aprendizaje Cantado – by Encardomy. Todos los derechos reservados.</p>
+    <p style="color:rgba(255,255,255,0.3);font-size:0.78rem;">Diseño: Shaminket Agency</p>
+  </div>
+</footer>
+
+<!-- ==================== WHATSAPP FLOTANTE ==================== -->
+<div class="wa-float">
+  <span class="wa-tooltip">¿Tienes dudas? Escríbenos</span>
+  <a href="#" onclick="openWaModal(event,'Hola! Vengo desde la página web de Aprendizaje Cantado y necesito soporte. ¿Pueden ayudarme?')" aria-label="Soporte por WhatsApp">💬</a>
+</div>
+
+<!-- ==================== MODAL WHATSAPP ==================== -->
+<div class="wa-modal-overlay" id="waModal">
+  <div class="wa-modal">
+    <button class="wa-modal-close" onclick="closeWaModal()" aria-label="Cerrar">✕</button>
+    <div style="font-size:3rem;margin-bottom:0.8rem;">💬</div>
+    <h3>Conectar con soporte</h3>
+    <p id="waModalDesc">Serás redirigido a WhatsApp para hablar directamente con nuestro equipo de soporte.</p>
+    <a id="waModalLink" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a>
+  </div>
+</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  /* ---- NOTAS MUSICALES FLOTANTES ---- */
+  const notes = ['♩','♪','♫','♬','🎵','🎶','🎼'];
+  const container = document.getElementById('music-notes-container');
+  function spawnNote() {
+    const el = document.createElement('div');
+    el.className = 'music-note';
+    el.textContent = notes[Math.floor(Math.random()*notes.length)];
+    const left = Math.random()*100;
+    const dur  = 8 + Math.random()*12;
+    const delay = Math.random()*5;
+    el.style.cssText = `left:${left}vw; bottom:-50px; animation-duration:${dur}s; animation-delay:${delay}s; font-size:${1+Math.random()*1.2}rem; color: ${['#FFC43D','#2DB7C9','#8064C9','#8BCF3F'][Math.floor(Math.random()*4)]}`;
+    container.appendChild(el);
+    setTimeout(()=>el.remove(), (dur+delay)*1000);
+  }
+  for(let i=0;i<12;i++) setTimeout(spawnNote, i*600);
+  setInterval(spawnNote, 2500);
+
+  /* ---- HAMBURGUER MENU ---- */
+  function toggleMenu() {
+    const h = document.getElementById('hamburger');
+    const m = document.getElementById('mobile-menu');
+    h.classList.toggle('open');
+    m.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  /* ---- FAQ ---- */
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  }
+
+  /* ---- WHATSAPP MODAL ---- */
+  const WA_NUMBER = '525571985641';
+  function openWaModal(e, msg) {
+    if(e) e.preventDefault();
+    const encoded = encodeURIComponent(msg);
+    const link = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+    document.getElementById('waModalDesc').textContent = 'Serás redirigido a WhatsApp para hablar con nuestro equipo de soporte.';
+    document.getElementById('waModalLink').href = link;
+    document.getElementById('waModal').classList.add('show');
+  }
+  function closeWaModal() {
+    document.getElementById('waModal').classList.remove('show');
+  }
+  document.getElementById('waModal').addEventListener('click', function(e) {
+    if(e.target === this) closeWaModal();
+  });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeWaModal(); });
+
+  /* ---- REVEAL ON SCROLL ---- */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ---- NAVBAR SCROLL ---- */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if(window.scrollY > 50) {
+      nav.style.background = 'rgba(16,42,114,0.98)';
+    } else {
+      nav.style.background = 'rgba(16,42,114,0.96)';
+    }
+  });
+
+  /* ---- ACTIVE NAV LINK ---- */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if(window.scrollY >= section.offsetTop - 120) current = section.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.background = '';
+      a.style.color = '';
+      if(a.getAttribute('href') === `#${current}`) {
+        a.style.background = 'rgba(255,255,255,0.12)';
+        a.style.color = '#fff';
+      }
+    });
+  });
+</script>
+</body>
+</html>
